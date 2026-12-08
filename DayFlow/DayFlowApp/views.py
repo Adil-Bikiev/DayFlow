@@ -1,4 +1,3 @@
-from datetime import date as date_cls
 from urllib.parse import quote
 
 from django.conf import settings
@@ -11,6 +10,7 @@ from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 
@@ -85,7 +85,7 @@ def confirm_email(request, uidb64, token):
 @login_required
 def task_list(request):
     """Today's tasks — the home page."""
-    today = date_cls.today()
+    today = timezone.localdate()
     weekday = today.weekday()
 
     all_active = Task.objects.filter(user=request.user, is_active=True)
@@ -111,7 +111,7 @@ def task_list(request):
 @login_required
 def toggle_complete(request, task_id):
     task = get_object_or_404(Task, id=task_id, user=request.user)
-    today = date_cls.today()
+    today = timezone.localdate()
     completion, created = TaskCompletion.objects.get_or_create(
         task=task, date=today, defaults={'completed': True}
     )

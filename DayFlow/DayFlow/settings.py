@@ -62,6 +62,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'DayFlowApp.middleware.TimezoneMiddleware',
 ]
 
 ROOT_URLCONF = 'DayFlow.urls'
